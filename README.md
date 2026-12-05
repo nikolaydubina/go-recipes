@@ -1355,16 +1355,16 @@ Requirements
 go install golang.org/x/tools/cmd/callgraph@latest
 ```
 
-### [⏫](#contents) Make graph of function calls in package with [go-callvis](https://github.com/ofabry/go-callvis)
+### [⏫](#contents) Make graph of function calls in package with [go-callvis](https://github.com/ondrajz/go-callvis)
 
-Quickly track which packages current package is calling and why. — [@ofabry](https://github.com/ofabry)
+Quickly track which packages current package is calling and why. — [@ondrajz](https://github.com/ondrajz)
 
 
 ```
 go-callvis .
 ```
 
-<div align="center"><img src="https://raw.githubusercontent.com/ofabry/go-callvis/master/images/syncthing.png" style="margin: 8px; max-height: 640px;"></div>
+<div align="center"><img src="https://raw.githubusercontent.com/ondrajz/go-callvis/master/images/syncthing.png" style="margin: 8px; max-height: 640px;"></div>
 
 
 Requirements
@@ -1459,7 +1459,7 @@ Explore Go source code in browser. It provides exported symbols summary for navi
 pythia net/http
 ```
 
-<div align="center"><img src="https://camo.githubusercontent.com/a7baec2bada145869272edf97d1123d1717ed68922c159b027d261bd6e1faeff/68747470733a2f2f7261772e6769746875622e636f6d2f667a6970702f7079746869612f67682d70616765732f696d616765732f7079746869615f73637265656e73686f742e706e67" style="margin: 8px; max-height: 640px;"></div>
+<div align="center"><img src="https://raw.githubusercontent.com/fzipp/pythia/gh-pages/images/pythia_screenshot.png" style="margin: 8px; max-height: 640px;"></div>
 
 
 Requirements
@@ -1468,11 +1468,11 @@ go install github.com/fzipp/pythia@latest
 go install golang.org/x/tools/cmd/guru@latest
 ```
 
-### [⏫](#contents) Interactively visualize packages with [goexplorer](https://github.com/ofabry/goexplorer)
+### [⏫](#contents) Interactively visualize packages with [goexplorer](https://github.com/ondrajz/goexplorer)
 
-Based on `go-callvis`, this tool is an interactive package explorer of packages. This tool has not been updated for a long time. — [@ofabry](https://github.com/ofabry)
+Based on `go-callvis`, this tool is an interactive package explorer of packages. This tool has not been updated for a long time. — [@ondrajz](https://github.com/ondrajz)
 
-<div align="center"><img src="https://github.com/ofabry/goexplorer/raw/master/images/screen.png" style="margin: 8px; max-height: 640px;"></div>
+<div align="center"><img src="https://github.com/ondrajz/goexplorer/raw/master/images/screen.png" style="margin: 8px; max-height: 640px;"></div>
 
 
 
@@ -2092,9 +2092,9 @@ Requirements
 go install github.com/daixiang0/gci@latest
 ```
 
-### [⏫](#contents) Keep consistent ordering of imports with [goimportx](https://github.com/anqiansong/goimportx/tree/main)
+### [⏫](#contents) Keep consistent ordering of imports with [goimportx](https://github.com/kesonan/goimportx)
 
-This tool groups and sorts imports within groups. It keeps consistent ordering of groups. Detection of groups may be not always accurate. — [@anqiansong](https://github.com/anqiansong)
+This tool groups and sorts imports within groups. It keeps consistent ordering of groups. Detection of groups may be not always accurate. — [@kesonan](https://github.com/kesonan)
 
 
 ```
@@ -2180,9 +2180,6 @@ Read `panic` messages easier. Need to redirect STDERR to this tool with `panic` 
 ```
 go test -v |& pp
 ```
-
-<div align="center"><img src="https://raw.githubusercontent.com/wiki/maruel/panicparse/parse.gif" style="margin: 8px; max-height: 640px;"></div>
-
 
 Requirements
 ```
@@ -2570,7 +2567,7 @@ Check what does Go compiler do. Might be useful if you trying to optimize some c
 
 Understand how Go is compiled better. — [@egonelbre](https://github.com/egonelbre)
 
-<div align="center"><img src="https://github.com/loov/lensm/raw/main/screenshot.gif" style="margin: 8px; max-height: 640px;"></div>
+<div align="center"><img src="https://github.com/loov/lensm/raw/main/screenshot.webp" style="margin: 8px; max-height: 640px;"></div>
 
 
 Requirements
@@ -3751,7 +3748,7 @@ This tool fetches the repo's readme as a man page replacement. — [@christophbe
 goman <mypackage>
 ```
 
-<div align="center"><img src="https://github.com/appliedgocode/goman/raw/master/goman.gif" style="margin: 8px; max-height: 640px;"></div>
+<div align="center"><img src="https://github.com/appliedgocode/goman/raw/main/goman.gif" style="margin: 8px; max-height: 640px;"></div>
 
 
 Requirements
@@ -3772,7 +3769,7 @@ gobadge -color=ff69b4
 gobadge -link=https://github.com/project/repo/actions/workflows/test.yml
 ```
 
-<div align="center"><img src="https://camo.githubusercontent.com/641e107dce1dc01655110b327ff8c95121ad34dd9e5c8a33b4c03aff109a6038/68747470733a2f2f696d672e736869656c64732e696f2f62616467652f436f7665726167652d37362e352532352d627269676874677265656e" style="margin: 8px; max-height: 640px;"></div>
+<div align="center"><img src="https://img.shields.io/badge/Coverage-76.5%25-brightgreen" style="margin: 8px; max-height: 640px;"></div>
 
 
 Requirements
@@ -3796,7 +3793,7 @@ Requirements
 go install github.com/posener/goreadme/cmd/goreadme@latest
 ```
 
-### [⏫](#contents) :gift: display contents of a module with [go-mod-viewer](https://go-mod-viewer.appspot.com/https://go-mod-viewer.appspot.com/)
+### [⏫](#contents) :gift: display contents of a module with [go-mod-viewer](https://go-mod-viewer.appspot.com/)
 
 Go mod viewer displays text files from Go modules stored in the Go module proxy. The URL schema is https://go-mod-viewer.appspot.com/<module>@<version>/<file>. — [@rsc](https://github.com/rsc)
 
@@ -3865,7 +3862,7 @@ func main() {
 
 ### [⏫](#contents) Run official vulnerability check with [govulncheck](https://pkg.go.dev/golang.org/x/vuln/cmd/govulncheck)
 
-It uses static analysis of source code or a binary's symbol table to narrow down reports to only those that could affect the application. By default, govulncheck makes requests to the Go vulnerability database at https://vuln.go.dev. Requests to the vulnerability database contain only module paths, not code or other properties of your program. See https://vuln.go.dev/privacy.html for more. — Go Core team
+It uses static analysis of source code or a binary's symbol table to narrow down reports to only those that could affect the application. By default, govulncheck makes requests to the Go vulnerability database at https://vuln.go.dev. Requests to the vulnerability database contain only module paths, not code or other properties of your program. See https://vuln.go.dev/privacy for more. — Go Core team
 
 
 ```
@@ -4078,7 +4075,7 @@ Highly configurable linter with strict presets for code review. It contains 100+
 revive ./...
 ```
 
-<div align="center"><img src="https://revive.run/images/gen/demo.svg" style="margin: 8px; max-height: 640px;"></div>
+<div align="center"><img src="https://raw.githubusercontent.com/revive-lint/revive/master/assets/demo.svg" style="margin: 8px; max-height: 640px;"></div>
 
 
 Requirements

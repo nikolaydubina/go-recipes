@@ -720,11 +720,11 @@ groups:
       - title: Make graph of function calls in package
         description: Quickly track which packages current package is calling and why.
         name: go-callvis
-        url: https://github.com/ofabry/go-callvis
-        author: https://github.com/ofabry
+        url: https://github.com/ondrajz/go-callvis
+        author: https://github.com/ondrajz
         commands:
           - go-callvis .
-        example_image_url: https://raw.githubusercontent.com/ofabry/go-callvis/master/images/syncthing.png
+        example_image_url: https://raw.githubusercontent.com/ondrajz/go-callvis/master/images/syncthing.png
         requirements:
           - go install github.com/ofabry/go-callvis
       - title: Make PlantUML diagram
@@ -779,7 +779,7 @@ groups:
         url: https://github.com/fzipp/pythia
         name: pythia
         author: https://github.com/fzipp
-        example_image_url: https://camo.githubusercontent.com/a7baec2bada145869272edf97d1123d1717ed68922c159b027d261bd6e1faeff/68747470733a2f2f7261772e6769746875622e636f6d2f667a6970702f7079746869612f67682d70616765732f696d616765732f7079746869615f73637265656e73686f742e706e67
+        example_image_url: https://raw.githubusercontent.com/fzipp/pythia/gh-pages/images/pythia_screenshot.png
         commands:
           - pythia net/http
         requirements:
@@ -787,10 +787,10 @@ groups:
           - go install golang.org/x/tools/cmd/guru@latest
       - title: "Interactively visualize packages"
         description: Based on `go-callvis`, this tool is an interactive package explorer of packages. This tool has not been updated for a long time.
-        url: https://github.com/ofabry/goexplorer
+        url: https://github.com/ondrajz/goexplorer
         name: goexplorer
-        author: https://github.com/ofabry
-        example_image_url: https://github.com/ofabry/goexplorer/raw/master/images/screen.png
+        author: https://github.com/ondrajz
+        example_image_url: https://github.com/ondrajz/goexplorer/raw/master/images/screen.png
       - title: Make D2 graph of architecture and dependencies
         description: "Can include vendors or not, and be of type 'flow' or 'di'."
         name: go-arch-lint graph
@@ -1302,8 +1302,8 @@ groups:
       - title: Keep consistent ordering of imports
         description: This tool groups and sorts imports within groups. It keeps consistent ordering of groups. Detection of groups may be not always accurate.
         name: goimportx
-        author: https://github.com/anqiansong
-        url: https://github.com/anqiansong/goimportx/tree/main
+        author: https://github.com/kesonan
+        url: https://github.com/kesonan/goimportx
         commands:
           - goimportx --file /path/to/file.go --group "system,local,third"
         example_content_ext: go
@@ -1372,7 +1372,6 @@ groups:
         author: https://github.com/maruel
         commands:
           - go test -v |& pp
-        example_image_url: https://raw.githubusercontent.com/wiki/maruel/panicparse/parse.gif
         requirements:
           - go install github.com/maruel/panicparse/v2/cmd/pp@latest
       - title: ":gift: Generate errors from a spec"
@@ -1625,7 +1624,7 @@ groups:
         name: lensm
         url: https://github.com/loov/lensm
         author: https://github.com/egonelbre
-        example_image_url: https://github.com/loov/lensm/raw/main/screenshot.gif
+        example_image_url: https://github.com/loov/lensm/raw/main/screenshot.webp
         requirements:
           - go install loov.dev/lensm@main
       - title: "View Go assembly with color annotation"
@@ -2489,7 +2488,7 @@ groups:
         description: This tool fetches the repo's readme as a man page replacement.
         name: goman
         url: https://github.com/appliedgocode/goman
-        example_image_url: https://github.com/appliedgocode/goman/raw/master/goman.gif
+        example_image_url: https://github.com/appliedgocode/goman/raw/main/goman.gif
         commands:
           - goman <mypackage>
         author: https://github.com/christophberger
@@ -2500,7 +2499,7 @@ groups:
         url: https://github.com/AlexBeauchemin/gobadge
         name: gobadge
         author: https://github.com/AlexBeauchemin
-        example_image_url: https://camo.githubusercontent.com/641e107dce1dc01655110b327ff8c95121ad34dd9e5c8a33b4c03aff109a6038/68747470733a2f2f696d672e736869656c64732e696f2f62616467652f436f7665726167652d37362e352532352d627269676874677265656e
+        example_image_url: https://img.shields.io/badge/Coverage-76.5%25-brightgreen
         commands:
           - gobadge -filename=coverage.out
           - gobadge -label="Go Coverage" -value=55.6% -color=blue -target=OTHER_README.md
@@ -2522,7 +2521,7 @@ groups:
           - go install github.com/posener/goreadme/cmd/goreadme@latest
       - title: ":gift: display contents of a module"
         description: "Go mod viewer displays text files from Go modules stored in the Go module proxy. The URL schema is https://go-mod-viewer.appspot.com/<module>@<version>/<file>."
-        url: https://go-mod-viewer.appspot.com/https://go-mod-viewer.appspot.com/
+        url: https://go-mod-viewer.appspot.com/
         name: go-mod-viewer
         author: https://github.com/rsc
         example_content: |
@@ -2584,7 +2583,7 @@ groups:
   - title: Security
     entries:
       - title: Run official vulnerability check
-        description: It uses static analysis of source code or a binary's symbol table to narrow down reports to only those that could affect the application. By default, govulncheck makes requests to the Go vulnerability database at https://vuln.go.dev. Requests to the vulnerability database contain only module paths, not code or other properties of your program. See https://vuln.go.dev/privacy.html for more.
+        description: It uses static analysis of source code or a binary's symbol table to narrow down reports to only those that could affect the application. By default, govulncheck makes requests to the Go vulnerability database at https://vuln.go.dev. Requests to the vulnerability database contain only module paths, not code or other properties of your program. See https://vuln.go.dev/privacy for more.
         name: govulncheck
         author: Go Core team
         url: https://pkg.go.dev/golang.org/x/vuln/cmd/govulncheck
@@ -2752,7 +2751,7 @@ groups:
         author: https://github.com/mgechev
         commands:
           - revive ./...
-        example_image_url: https://revive.run/images/gen/demo.svg
+        example_image_url: https://raw.githubusercontent.com/revive-lint/revive/master/assets/demo.svg
         requirements:
           - go install github.com/mgechev/revive@latest
       - title: "Detect potential Nil panics"
