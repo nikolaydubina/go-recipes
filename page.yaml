@@ -1780,8 +1780,9 @@ groups:
   - title: Execution
     entries:
       - title: "Get version of binary installed with go install"
-        description: "Use this command to quickly get which version of the tool is installed."
-        example_content: go version -m $(which <name>)
+        description: "Use `go version -m` to inspect the module and build information embedded in a Go binary, including dependency versions, VCS details, and build settings. It also works for binaries that were not installed with `go install`."
+        example_content: |
+          go version -m $(which <name>)
       - title: "Embed Go Playground to your blog"
         description: "Codapi is a platform for embedding interactive code snippets directly into your product documentation, online course or blog post. [example](https://antonz.org/go-1-22/)."
         name: codapi
