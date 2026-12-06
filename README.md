@@ -2775,10 +2775,11 @@ go 1.25+
 
 ### [⏫](#contents) Get version of binary installed with go install
 
-Use this command to quickly get which version of the tool is installed.
+Use `go version -m` to inspect the module and build information embedded in a Go binary, including dependency versions, VCS details, and build settings. It also works for binaries that were not installed with `go install`.
 
 ```
-go version -m $(which <name>)```
+go version -m $(which <name>)
+```
 
 
 ### [⏫](#contents) Embed Go Playground to your blog with [codapi](https://github.com/nalgeon/codapi)
