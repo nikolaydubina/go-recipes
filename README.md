@@ -196,6 +196,7 @@
    + [ Continuous benchmarking with `cob`](#-continuous-benchmarking-with-cob)
    + [ Generate live traces with `net/http/trace`](#-generate-live-traces-with-nethttptrace)
    + [ Generate traces with `go test`](#-generate-traces-with-go-test)
+   + [ Record recent traces in memory with `runtime/trace`](#-record-recent-traces-in-memory-with-runtimetrace)
    + [ View traces with `go tool trace`](#-view-traces-with-go-tool-trace)
    + [ View traces with `gotraceui`](#-view-traces-with-gotraceui)
    + [ View in-process traces with `trc`](#-view-in-process-traces-with-trc)
@@ -3621,6 +3622,34 @@ Produce a trace of execution of tests in package.
 
 ```
 go test -trace trace.out .
+```
+
+
+### [⏫](#contents) Record recent traces in memory with `runtime/trace`
+
+Go 1.25 added a flight recorder to `runtime/trace`. It traces into a ring buffer in memory that holds only the last few seconds, so it can stay on in a long-running service. When something goes wrong, such as a slow request, write out the recent window and look at what led to it. View the result with `go tool trace`. More details in [blog](https://go.dev/blog/flight-recorder) and [documentation](https://pkg.go.dev/runtime/trace#FlightRecorder).
+
+```go
+fr := trace.NewFlightRecorder(trace.FlightRecorderConfig{
+  MinAge:   5 * time.Second, // keep at least the last 5s
+  MaxBytes: 3 << 20,         // but no more than ~3MB, this wins over MinAge
+})
+if err := fr.Start(); err != nil {
+  log.Fatal(err)
+}
+defer fr.Stop()
+
+for {
+  start := time.Now()
+  handle()
+  if time.Since(start) > 300*time.Millisecond {
+    // slow request: save what happened just before it
+    f, _ := os.Create("trace.out")
+    fr.WriteTo(f)
+    f.Close()
+    break
+  }
+}
 ```
 
 

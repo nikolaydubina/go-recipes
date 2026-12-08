@@ -2400,6 +2400,31 @@ groups:
         name: "go test"
         commands:
           - go test -trace trace.out .
+      - title: Record recent traces in memory
+        description: Go 1.25 added a flight recorder to `runtime/trace`. It traces into a ring buffer in memory that holds only the last few seconds, so it can stay on in a long-running service. When something goes wrong, such as a slow request, write out the recent window and look at what led to it. View the result with `go tool trace`. More details in [blog](https://go.dev/blog/flight-recorder) and [documentation](https://pkg.go.dev/runtime/trace#FlightRecorder).
+        name: "runtime/trace"
+        example_content_ext: go
+        example_content: |
+          fr := trace.NewFlightRecorder(trace.FlightRecorderConfig{
+            MinAge:   5 * time.Second, // keep at least the last 5s
+            MaxBytes: 3 << 20,         // but no more than ~3MB, this wins over MinAge
+          })
+          if err := fr.Start(); err != nil {
+            log.Fatal(err)
+          }
+          defer fr.Stop()
+
+          for {
+            start := time.Now()
+            handle()
+            if time.Since(start) > 300*time.Millisecond {
+              // slow request: save what happened just before it
+              f, _ := os.Create("trace.out")
+              fr.WriteTo(f)
+              f.Close()
+              break
+            }
+          }
       - title: View traces
         description: You can view traces interactively in browser with standard Go tooling. This web tool also shows network blocking profile, synchronization blocking profile, syscall blocking profile, scheduler latency profile.
         name: "go tool trace"
