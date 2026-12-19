@@ -123,6 +123,7 @@
    + [ Profile-guided optimization](#-profile-guided-optimization)
    + [ Manually disable or enable `cgo`](#-manually-disable-or-enable-cgo)
    + [ Include metadata in binary during compilation with `ldflags`](#-include-metadata-in-binary-during-compilation-with-ldflags)
+   + [ Inspect build info embedded in binary](#-inspect-build-info-embedded-in-binary)
    + [ Check if symbol or package is included in binary](#-check-if-symbol-or-package-is-included-in-binary)
    + [ Build for Raspberry Pi, Virtual Machine, embedded or normal PC with `gokrazy`](#-build-for-raspberry-pi-virtual-machine-embedded-or-normal-pc-with-gokrazy)
    + [ Visualise dependencies size in compiled binaries with `go-size-analyzer`](#-visualise-dependencies-size-in-compiled-binaries-with-go-size-analyzer)
@@ -938,11 +939,14 @@ go test -c ./pkg/mypackage -o my_pkg_test_binary.bin
 
 ### [⏫](#contents) Upgrade dependencies
 
-In case VSCode or GoLand broke and you need to update dependencies manually.
+Update dependencies of packages in the current module to the latest minor or patch versions. Use `-u=patch` to only update patch versions and `-t` to include test dependencies. Run `go mod tidy` afterwards to remove unused modules and update `go.sum`.
 
 
 ```
 go get -u ./...
+go get -u=patch ./...
+go get -u -t ./...
+go mod tidy
 ```
 
 
@@ -2304,6 +2308,56 @@ var Version string
 func main() {
   // Version here has some value
   ...
+}
+```
+
+
+### [⏫](#contents) Inspect build info embedded in binary
+
+Go compiler embeds build info into every binary: Go version, module path and version, dependency versions and checksums from `go.mod`, build settings (`GOOS`, `GOARCH`, `CGO_ENABLED`, compiler flags), and VCS revision and time. This data is stored right in the binary after the `Go buildinf:` magic header. Use `go version -m` to print it and `-json` to get JSON; on Linux you can also read the `.go.buildinfo` section with `readelf` or `strings`. In Go code, use `runtime/debug.ReadBuildInfo`.
+
+
+```
+go build -o readme-lint ./cmd/readme-lint
+go version -m ./readme-lint
+go version -m -json ./readme-lint | jq
+go version -m $(which readme-lint)
+readelf -p .go.buildinfo ./readme-lint
+strings ./readme-lint | grep -E '^(path|mod|dep|build)[[:space:]]'
+xxd ./readme-lint | grep -A6 'Go buildinf:'
+```
+
+Example
+```
+001c4000: ff20 476f 2062 7569 6c64 696e 663a 0802  . Go buildinf:..
+001c4010: 0000 0000 0000 0000 0000 0000 0000 0000  ................
+001c4020: 0867 6f31 2e32 372e 34f2 0330 77af 0c92  .go1.27.4..0w...
+001c4030: 7408 0241 e1c1 07e6 d618 e670 6174 6809  t..A.......path.
+001c4040: 6769 7468 7562 2e63 6f6d 2f6e 696b 6f6c  github.com/nikol
+001c4050: 6179 6475 6269 6e61 2f67 6f2d 7265 6369  aydubina/go-reci
+001c4060: 7065 732f 636d 642f 7265 6164 6d65 2d6c  pes/cmd/readme-l
+```
+
+```go
+package main
+
+import (
+  "fmt"
+  "runtime/debug"
+)
+
+func main() {
+  info, ok := debug.ReadBuildInfo()
+  if !ok {
+    return
+  }
+  fmt.Println(info.GoVersion, info.Path, info.Main.Version)
+  for _, dep := range info.Deps {
+    fmt.Println(dep.Path, dep.Version)
+  }
+  for _, s := range info.Settings {
+    fmt.Println(s.Key, s.Value)
+  }
 }
 ```
 
