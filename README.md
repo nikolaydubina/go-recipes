@@ -19,15 +19,15 @@
    + [ Run coverage collector server with `goc`](#-run-coverage-collector-server-with-goc)
    + [ Visualize live coverage in VSCode with `goc`](#-visualize-live-coverage-in-vscode-with-goc)
    + [ Detect drops in coverage with `go-test-coverage`](#-detect-drops-in-coverage-with-go-test-coverage)
-   + [ :gift: Comment code coverage reports in pull request with `go-coverage-report`](#-gift-comment-code-coverage-reports-in-pull-request-with-go-coverage-report)
-   + [ :gift: Debug with `Differential Coverage`](#-gift-debug-with-differential-coverage)
-   + [ :gift: Manipulate coverage profiles with `gopherage`](#-gift-manipulate-coverage-profiles-with-gopherage)
+   + [ Comment code coverage reports in pull request with `go-coverage-report`](#-comment-code-coverage-reports-in-pull-request-with-go-coverage-report)
+   + [ Debug with `Differential Coverage`](#-debug-with-differential-coverage)
+   + [ Manipulate coverage profiles with `gopherage`](#-manipulate-coverage-profiles-with-gopherage)
    + [ Shuffle tests](#-shuffle-tests)
    + [ Run tests sequentially](#-run-tests-sequentially)
    + [ Run tests in parallel](#-run-tests-in-parallel)
    + [ :gift: Test concurrent code in a time bubble](#-gift-test-concurrent-code-in-a-time-bubble)
    + [ Run all Fuzz tests](#-run-all-fuzz-tests)
-   + [ :gift: Fuzz Go binaries using LibAFL with `GoLibAFL`](#-gift-fuzz-go-binaries-using-libafl-with-golibafl)
+   + [ Fuzz Go binaries using LibAFL with `GoLibAFL`](#-fuzz-go-binaries-using-libafl-with-golibafl)
    + [ Detect goroutine leaks with `goleak`](#-detect-goroutine-leaks-with-goleak)
    + [ Detect goroutine leaks with `leaktest`](#-detect-goroutine-leaks-with-leaktest)
    + [ Visualize test runs with `vgt`](#-visualize-test-runs-with-vgt)
@@ -113,13 +113,13 @@
    + [ Errors with return traces with `errtrace`](#-errors-with-return-traces-with-errtrace)
    + [ Errors with stack traces and source fragments with `tracerr`](#-errors-with-stack-traces-and-source-fragments-with-tracerr)
    + [ Pretty print `panic` messages with `panicparse`](#-pretty-print-panic-messages-with-panicparse)
-   + [ :gift: Generate errors from a spec with `zederr`](#-gift-generate-errors-from-a-spec-with-zederr)
+   + [ Generate errors from a spec with `zederr`](#-generate-errors-from-a-spec-with-zederr)
  - Build
    + [ Fetch private dependencies in CI](#-fetch-private-dependencies-in-ci)
    + [ Show compiler optimization decisions on heap and inlining](#-show-compiler-optimization-decisions-on-heap-and-inlining)
    + [ Disable inlining](#-disable-inlining)
    + [ Aggressive inlining](#-aggressive-inlining)
-   + [ :gift: Reduce size of binary](#-gift-reduce-size-of-binary)
+   + [ Reduce size of binary](#-reduce-size-of-binary)
    + [ Profile-guided optimization](#-profile-guided-optimization)
    + [ Manually disable or enable `cgo`](#-manually-disable-or-enable-cgo)
    + [ Include metadata in binary during compilation with `ldflags`](#-include-metadata-in-binary-during-compilation-with-ldflags)
@@ -136,7 +136,7 @@
    + [ Transpile C to Go with `cxgo`](#-transpile-c-to-go-with-cxgo)
    + [ Transpile Go to Javascript with `gopherjs`](#-transpile-go-to-javascript-with-gopherjs)
    + [ Run compile-time function evaluation with `prep`](#-run-compile-time-function-evaluation-with-prep)
-   + [ :gift: Containerize your builds with `brewkit`](#-gift-containerize-your-builds-with-brewkit)
+   + [ Containerize your builds with `brewkit`](#-containerize-your-builds-with-brewkit)
  - Assembly
    + [ Get assembly of Go code snippets online](#-get-assembly-of-go-code-snippets-online)
    + [ Get Go SSA intermediary representation with `ssaplayground`](#-get-go-ssa-intermediary-representation-with-ssaplayground)
@@ -149,7 +149,7 @@
    + [ Make graph of AST with `astgraph`](#-make-graph-of-ast-with-astgraph)
    + [ Convert C assembly to Go assembly with `c2goasm`](#-convert-c-assembly-to-go-assembly-with-c2goasm)
  - Deployment
-   + [ :gift: Automatically set memory and cpu limits in K8S](#-gift-automatically-set-memory-and-cpu-limits-in-k8s)
+   + [ Automatically set memory and cpu limits in K8S](#-automatically-set-memory-and-cpu-limits-in-k8s)
  - Execution
    + [ :gift: Get version of binary installed with go install](#-gift-get-version-of-binary-installed-with-go-install)
    + [ Embed Go Playground to your blog with `codapi`](#-embed-go-playground-to-your-blog-with-codapi)
@@ -186,7 +186,7 @@
    + [ Visualize callgraph of profiles with `pprof`](#-visualize-callgraph-of-profiles-with-pprof)
    + [ Visualize flamegraphs of profiles with `pprof`](#-visualize-flamegraphs-of-profiles-with-pprof)
    + [ Visualize profiles online](#-visualize-profiles-online)
-   + [ :gift: Profile and visualize (with video) Go profiles through eBPF with `go-profile`](#-gift-profile-and-visualize-with-video-go-profiles-through-ebpf-with-go-profile)
+   + [ Profile and visualize (with video) Go profiles through eBPF with `go-profile`](#-profile-and-visualize-with-video-go-profiles-through-ebpf-with-go-profile)
    + [ Get delta between two benchmarks with `benchstat`](#-get-delta-between-two-benchmarks-with-benchstat)
    + [ Get summary of benchmarks with `benchstat`](#-get-summary-of-benchmarks-with-benchstat)
    + [ Benchmark against git commit with `pat/ba`](#-benchmark-against-git-commit-with-patba)
@@ -207,7 +207,7 @@
    + [ Read Go binary documentation in `man` format with `goman`](#-read-go-binary-documentation-in-man-format-with-goman)
    + [ Generate badge with `gobadge`](#-generate-badge-with-gobadge)
    + [ Generate README.md based on GoDoc comments with `goreadme`](#-generate-readmemd-based-on-godoc-comments-with-goreadme)
-   + [ :gift: display contents of a module with `go-mod-viewer`](#-gift-display-contents-of-a-module-with-go-mod-viewer)
+   + [ display contents of a module with `go-mod-viewer`](#-display-contents-of-a-module-with-go-mod-viewer)
  - Education
    + [ Run Turtle Graphics online with `goplay.space`](#-run-turtle-graphics-online-with-goplayspace)
  - Style Guide
@@ -231,7 +231,7 @@
    + [ Reference and run common linters with `golangci-lint`](#-reference-and-run-common-linters-with-golangci-lint)
    + [ Detect non-exhaustive switch and map with `exhaustive`](#-detect-non-exhaustive-switch-and-map-with-exhaustive)
    + [ Detect structs with uninitialized fields with `go-exhaustruct`](#-detect-structs-with-uninitialized-fields-with-go-exhaustruct)
-   + [ :gift: Detect missing cascade calls with `go-lint-cascade`](#-gift-detect-missing-cascade-calls-with-go-lint-cascade)
+   + [ Detect missing cascade calls with `go-lint-cascade`](#-detect-missing-cascade-calls-with-go-lint-cascade)
    + [ Detect unreachable functions with `deadcode`](#-detect-unreachable-functions-with-deadcode)
    + [ Detect unsafe code with `go-safer`](#-detect-unsafe-code-with-go-safer)
    + [ Detect `panic` without explaining comment with `panic-linter`](#-detect-panic-without-explaining-comment-with-panic-linter)
@@ -250,7 +250,7 @@
    + [ Detect magic numbers with `mnd`](#-detect-magic-numbers-with-mnd)
    + [ Detect magic strings with `goconst`](#-detect-magic-strings-with-goconst)
    + [ Detect bound checks with `pat/boundcheck`](#-detect-bound-checks-with-patboundcheck)
-   + [ :gift: Detect performance optimizations with `perfsprint`](#-gift-detect-performance-optimizations-with-perfsprint)
+   + [ Detect performance optimizations with `perfsprint`](#-detect-performance-optimizations-with-perfsprint)
    + [ Calculate Cognitive Complexity with `gocognit`](#-calculate-cognitive-complexity-with-gocognit)
    + [ Calculate Cyclomatic Complexity with `gocyclo`](#-calculate-cyclomatic-complexity-with-gocyclo)
    + [ Calculate Cyclomatic Complexity with `cyclop`](#-calculate-cyclomatic-complexity-with-cyclop)
@@ -436,7 +436,7 @@ Requirements
 go install github.com/vladopajic/go-test-coverage/v2@latest
 ```
 
-### [⏫](#contents) :gift: Comment code coverage reports in pull request with [go-coverage-report](https://github.com/fgrosse/go-coverage-report)
+### [⏫](#contents) Comment code coverage reports in pull request with [go-coverage-report](https://github.com/fgrosse/go-coverage-report)
 
 A CLI tool and GitHub Action to post Go code coverage reports as a comment on your pull requests. — [@fgrosse](https://github.com/fgrosse)
 
@@ -444,12 +444,12 @@ A CLI tool and GitHub Action to post Go code coverage reports as a comment on yo
 
 
 
-### [⏫](#contents) :gift: Debug with [Differential Coverage](https://research.swtch.com/diffcover)
+### [⏫](#contents) Debug with [Differential Coverage](https://research.swtch.com/diffcover)
 
 This is a useful basic technique that should be more widely known (just like bisect). Read more in the blog post. — [@rsc](https://github.com/rsc)
 
 
-### [⏫](#contents) :gift: Manipulate coverage profiles with [gopherage](https://github.com/kubernetes/test-infra/blob/master/gopherage)
+### [⏫](#contents) Manipulate coverage profiles with [gopherage](https://github.com/kubernetes/test-infra/blob/master/gopherage)
 
 Kubernetes test-infra contains a couple of useful granular tools to manipulate coverage profiles. — [@kubernetes](https://github.com/kubernetes)
 
@@ -554,7 +554,7 @@ go test -list . | grep Fuzz | xargs -P 8 -I {} go test -fuzz {} -fuzztime 5s .
 ```
 
 
-### [⏫](#contents) :gift: Fuzz Go binaries using LibAFL with [GoLibAFL](https://github.com/srlabs/golibafl)
+### [⏫](#contents) Fuzz Go binaries using LibAFL with [GoLibAFL](https://github.com/srlabs/golibafl)
 
 This project provides a setup for fuzzing Go binaries using LibAFL. By leveraging Go native libFuzzer-compatible instrumentation (`sancov_8bit`), we enable advanced fuzzing capabilities beyond Go built-in fuzzing support. — [@srlabs](https://github.com/srlabs)
 
@@ -2187,7 +2187,7 @@ Requirements
 go install github.com/maruel/panicparse/v2/cmd/pp@latest
 ```
 
-### [⏫](#contents) :gift: Generate errors from a spec with [zederr](https://github.com/amanbolat/zederr)
+### [⏫](#contents) Generate errors from a spec with [zederr](https://github.com/amanbolat/zederr)
 
 This is a tool for error codes documentation and code generation. You can define all the errors in one YAML file and generate strictly typed error constructors. Error public messages are automatically localized on initialization based on the user locale. — [@amanbolat](https://github.com/amanbolat)
 
@@ -2260,7 +2260,7 @@ go build -gcflags="-l -l -l -l" .
 ```
 
 
-### [⏫](#contents) :gift: Reduce size of binary
+### [⏫](#contents) Reduce size of binary
 
 First, get breakdown of how much specific packages take space in your binary. Very often you will see some dependency taking 80% of your binary size, yet often you can have more slim version of it. (e.g. `elasticsearch`, `gcp` clients). Then, apply compiler directives to strip away non-essential information.
 
@@ -2509,7 +2509,7 @@ Requirements
 go install github.com/pijng/prep/cmd/prep@latest
 ```
 
-### [⏫](#contents) :gift: Containerize your builds with [brewkit](https://github.com/ispringtech/brewkit)
+### [⏫](#contents) Containerize your builds with [brewkit](https://github.com/ispringtech/brewkit)
 
 BrewKit is a container-native build system focused on repeatable builds and caching.
 
@@ -2753,7 +2753,7 @@ go install github.com/minio/c2goasm@latest
 
 ## Deployment
 
-### [⏫](#contents) :gift: Automatically set memory and cpu limits in K8S
+### [⏫](#contents) Automatically set memory and cpu limits in K8S
 
 Go can automatically detect container environment cpu and memory limits. This ensures better utilization. Starting Go 1.25 `GOMAXPROCS` is K8S aware and sets it from `limits.cpu` automatically.
 
@@ -3382,7 +3382,7 @@ You can also visualize profiles with online tools are aloso available https://ww
 
 
 
-### [⏫](#contents) :gift: Profile and visualize (with video) Go profiles through eBPF with [go-profile](https://github.com/benbaker76/go-profile)
+### [⏫](#contents) Profile and visualize (with video) Go profiles through eBPF with [go-profile](https://github.com/benbaker76/go-profile)
 
 You can generate profiles throubh eBPF for Go programs. There is a frame export mode that you can use to generate videos. — [@benbaker76](https://github.com/benbaker76)
 
@@ -3823,7 +3823,7 @@ Requirements
 go install github.com/posener/goreadme/cmd/goreadme@latest
 ```
 
-### [⏫](#contents) :gift: display contents of a module with [go-mod-viewer](https://go-mod-viewer.appspot.com/)
+### [⏫](#contents) display contents of a module with [go-mod-viewer](https://go-mod-viewer.appspot.com/)
 
 Go mod viewer displays text files from Go modules stored in the Go module proxy. The URL schema is https://go-mod-viewer.appspot.com/<module>@<version>/<file>. — [@rsc](https://github.com/rsc)
 
@@ -4262,7 +4262,7 @@ Requirements
 go get -u github.com/GaijinEntertainment/go-exhaustruct/v3/cmd/exhaustruct
 ```
 
-### [⏫](#contents) :gift: Detect missing cascade calls with [go-lint-cascade](https://github.com/nikolaydubina/go-lint-cascade)
+### [⏫](#contents) Detect missing cascade calls with [go-lint-cascade](https://github.com/nikolaydubina/go-lint-cascade)
 
 For example, if you have cascade calls for WithDefaults() in nested config structs, this linter will detect if you missed any WithDefaults() calls. — [@nikolaydubina](https://github.com/nikolaydubina)
 
@@ -4724,7 +4724,7 @@ Requirements
 go install github.com/maruel/pat/cmd/...@latest
 ```
 
-### [⏫](#contents) :gift: Detect performance optimizations with [perfsprint](https://github.com/catenacyber/perfsprint)
+### [⏫](#contents) Detect performance optimizations with [perfsprint](https://github.com/catenacyber/perfsprint)
 
 This tool detects possible performance optimizations in source code. It suggests replacing usages of `fmt.Sprintf` and `fmt.Errorf` with more efficient alternatives. — [@catenacyber](https://github.com/catenacyber)
 
