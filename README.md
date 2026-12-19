@@ -25,7 +25,7 @@
    + [ Shuffle tests](#-shuffle-tests)
    + [ Run tests sequentially](#-run-tests-sequentially)
    + [ Run tests in parallel](#-run-tests-in-parallel)
-   + [ Test concurrent code in a time bubble](#-test-concurrent-code-in-a-time-bubble)
+   + [ :gift: Test concurrent code in a time bubble](#-gift-test-concurrent-code-in-a-time-bubble)
    + [ Run all Fuzz tests](#-run-all-fuzz-tests)
    + [ :gift: Fuzz Go binaries using LibAFL with `GoLibAFL`](#-gift-fuzz-go-binaries-using-libafl-with-golibafl)
    + [ Detect goroutine leaks with `goleak`](#-detect-goroutine-leaks-with-goleak)
@@ -41,7 +41,7 @@
    + [ Automatically re-run failed tests with `gotestsum`](#-automatically-re-run-failed-tests-with-gotestsum)
    + [ Make `JUnit` test report with `gotestsum`](#-make-junit-test-report-with-gotestsum)
    + [ Make `JUnit` test report with `go-junit-report`](#-make-junit-test-report-with-go-junit-report)
-   + [ Report each subtest as its own case with `qualflare-go`](#-report-each-subtest-as-its-own-case-with-qualflare-go)
+   + [ :gift: Report each subtest as its own case with `qualflare-go`](#-gift-report-each-subtest-as-its-own-case-with-qualflare-go)
    + [ Get packages without tests](#-get-packages-without-tests)
    + [ Perform Mutation Testing with `ooze`](#-perform-mutation-testing-with-ooze)
    + [ Perform Mutation Testing with `avito-tech/go-mutesting`](#-perform-mutation-testing-with-avito-techgo-mutesting)
@@ -64,7 +64,7 @@
    + [ Explore dependencies with `goda`](#-explore-dependencies-with-goda)
    + [ Explore dependencies interactively with `spaghetti`](#-explore-dependencies-interactively-with-spaghetti)
    + [ Explore dependencies graph interactively with `modview`](#-explore-dependencies-graph-interactively-with-modview)
-   + [ Explore Go module ecosystem dependency graph interactively with `shape-of-go`](#-explore-go-module-ecosystem-dependency-graph-interactively-with-shape-of-go)
+   + [ :gift: Explore Go module ecosystem dependency graph interactively with `shape-of-go`](#-gift-explore-go-module-ecosystem-dependency-graph-interactively-with-shape-of-go)
    + [ Explore dependencies graph in CLI with `depth`](#-explore-dependencies-graph-in-cli-with-depth)
    + [ Explore your `GOPATH` with GUI with `goggles`](#-explore-your-gopath-with-gui-with-goggles)
    + [ Enforce Go code architecture with `go-arch-lint`](#-enforce-go-code-architecture-with-go-arch-lint)
@@ -151,7 +151,7 @@
  - Deployment
    + [ :gift: Automatically set memory and cpu limits in K8S](#-gift-automatically-set-memory-and-cpu-limits-in-k8s)
  - Execution
-   + [ Get version of binary installed with go install](#-get-version-of-binary-installed-with-go-install)
+   + [ :gift: Get version of binary installed with go install](#-gift-get-version-of-binary-installed-with-go-install)
    + [ Embed Go Playground to your blog with `codapi`](#-embed-go-playground-to-your-blog-with-codapi)
    + [ Embed Go Playground to your blog with `goplay`](#-embed-go-playground-to-your-blog-with-goplay)
    + [ Run alternative Go Playground with `goplay.tools`](#-run-alternative-go-playground-with-goplaytools)
@@ -196,7 +196,7 @@
    + [ Continuous benchmarking with `cob`](#-continuous-benchmarking-with-cob)
    + [ Generate live traces with `net/http/trace`](#-generate-live-traces-with-nethttptrace)
    + [ Generate traces with `go test`](#-generate-traces-with-go-test)
-   + [ Record recent traces in memory with `runtime/trace`](#-record-recent-traces-in-memory-with-runtimetrace)
+   + [ :gift: Record recent traces in memory with `runtime/trace`](#-gift-record-recent-traces-in-memory-with-runtimetrace)
    + [ View traces with `go tool trace`](#-view-traces-with-go-tool-trace)
    + [ View traces with `gotraceui`](#-view-traces-with-gotraceui)
    + [ View in-process traces with `trc`](#-view-in-process-traces-with-trc)
@@ -225,7 +225,7 @@
    + [ Run custom static analysis tool with `go vet`](#-run-custom-static-analysis-tool-with-go-vet)
    + [ Run official static analyzers not included in `go vet`](#-run-official-static-analyzers-not-included-in-go-vet)
    + [ Detect most common issues with `staticcheck`](#-detect-most-common-issues-with-staticcheck)
-   + [ Detect common style, performance, and naming issues with `revive`](#-detect-common-style-performance-and-naming-issues-with-revive)
+   + [ :gift: Detect common style, performance, and naming issues with `revive`](#-gift-detect-common-style-performance-and-naming-issues-with-revive)
    + [ Detect potential Nil panics with `nilaway`](#-detect-potential-nil-panics-with-nilaway)
    + [ Detect most common issues with `go-critic`](#-detect-most-common-issues-with-go-critic)
    + [ Reference and run common linters with `golangci-lint`](#-reference-and-run-common-linters-with-golangci-lint)
@@ -509,7 +509,7 @@ for _, tc := range tests {
 ```
 
 
-### [⏫](#contents) Test concurrent code in a time bubble
+### [⏫](#contents) :gift: Test concurrent code in a time bubble
 
 Go 1.25 added the `testing/synctest` package. It runs a test in an isolated bubble where the `time` package functions use a fake clock, and the clock jumps forward once every goroutine in the bubble is blocked. A test that backs off or polls for seconds therefore finishes immediately, and `synctest.Wait` waits for a background goroutine to block instead of guessing a sleep long enough for it. [Official documentation](https://pkg.go.dev/testing/synctest), [release notes](https://go.dev/doc/go1.25).
 
@@ -778,7 +778,7 @@ Requirements
 go install github.com/jstemmer/go-junit-report/v2@latest
 ```
 
-### [⏫](#contents) Report each subtest as its own case with [qualflare-go](https://github.com/Qualflare/qualflare-go)
+### [⏫](#contents) :gift: Report each subtest as its own case with [qualflare-go](https://github.com/Qualflare/qualflare-go)
 
 Turns `go test -json` into a report where every subtest is its own case with its own status and timing, and where labels, steps and files attached from inside a test travel with it. Also detects build failures, which produce no event in the JSON stream at all before Go 1.24. — [@Qualflare](https://github.com/Qualflare)
 
@@ -1187,7 +1187,7 @@ Requirements
 go install github.com/bayraktugrul/modview@latest
 ```
 
-### [⏫](#contents) Explore Go module ecosystem dependency graph interactively with [shape-of-go](https://github.com/LuisLSousa/shape-of-go)
+### [⏫](#contents) :gift: Explore Go module ecosystem dependency graph interactively with [shape-of-go](https://github.com/LuisLSousa/shape-of-go)
 
 A map of the Go module ecosystem containing over 2.6 million modules and 9.4 million declared dependency edges in a single graph. The interactive WebGL viewer visualizes the connected module galaxy with hub and dependent analysis. Live interactive map at [shape-of-go.pages.dev](https://shape-of-go.pages.dev/). — [@LuisLSousa](https://github.com/LuisLSousa)
 
@@ -2771,12 +2771,13 @@ go 1.25+
 
 ## Execution
 
-### [⏫](#contents) Get version of binary installed with go install
+### [⏫](#contents) :gift: Get version of binary installed with go install
 
 Use this command to quickly get which version of the tool is installed.
 
 ```
-go version -m $(which <name>)```
+go version -m $(which <name>)
+```
 
 
 ### [⏫](#contents) Embed Go Playground to your blog with [codapi](https://github.com/nalgeon/codapi)
@@ -3625,7 +3626,7 @@ go test -trace trace.out .
 ```
 
 
-### [⏫](#contents) Record recent traces in memory with `runtime/trace`
+### [⏫](#contents) :gift: Record recent traces in memory with `runtime/trace`
 
 Go 1.25 added a flight recorder to `runtime/trace`. It traces into a ring buffer in memory that holds only the last few seconds, so it can stay on in a long-running service. When something goes wrong, such as a slow request, write out the recent window and look at what led to it. View the result with `go tool trace`. More details in [blog](https://go.dev/blog/flight-recorder) and [documentation](https://pkg.go.dev/runtime/trace#FlightRecorder).
 
@@ -4095,7 +4096,7 @@ Requirements
 go install honnef.co/go/tools/cmd/staticcheck@latest
 ```
 
-### [⏫](#contents) Detect common style, performance, and naming issues with [revive](https://github.com/mgechev/revive)
+### [⏫](#contents) :gift: Detect common style, performance, and naming issues with [revive](https://github.com/mgechev/revive)
 
 Highly configurable linter with strict presets for code review. It contains 100+ rules. [revive.run](https://revive.run/). — [@mgechev](https://github.com/mgechev)
 

@@ -1,0 +1,23 @@
+name: README lint
+
+on:
+  push:
+    branches: [master]
+    paths: ["README.md", "**/*.go", "go.mod", "go.sum", ".github/workflows/readme-lint.yml"]
+  pull_request:
+    paths: ["README.md", "**/*.go", "go.mod", "go.sum", ".github/workflows/readme-lint.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - run: go test ./...
+      - run: go run ./cmd/readme-lint README.md
