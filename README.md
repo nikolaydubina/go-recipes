@@ -22,7 +22,7 @@
    + [ Comment code coverage reports in pull request with `go-coverage-report`](#-comment-code-coverage-reports-in-pull-request-with-go-coverage-report)
    + [ Debug with `Differential Coverage`](#-debug-with-differential-coverage)
    + [ Manipulate coverage profiles with `gopherage`](#-manipulate-coverage-profiles-with-gopherage)
-   + [ Explain coverage changes with `coverwhy`](#-explain-coverage-changes-with-coverwhy)
+   + [ :gift: Explain coverage changes with `coverwhy`](#-gift-explain-coverage-changes-with-coverwhy)
    + [ Shuffle tests](#-shuffle-tests)
    + [ Run tests sequentially](#-run-tests-sequentially)
    + [ Run tests in parallel](#-run-tests-in-parallel)
@@ -477,7 +477,7 @@ go install k8s.io/test-infra/gopherage/cmd/metadata@latest
 go install k8s.io/test-infra/gopherage/cmd/merge@latest
 ```
 
-### [⏫](#contents) Explain coverage changes with [coverwhy](https://github.com/shoubhitroy-create/coverwhy)
+### [⏫](#contents) :gift: Explain coverage changes with [coverwhy](https://github.com/shoubhitroy-create/coverwhy)
 
 Zero-dependency Python CLI, GitHub Action, and offline browser UI for explaining Go coverage changes by file and package, catching dropped/missing profiles, filtering generated files, and checking exact thresholds. — [@shoubhitroy-create](https://github.com/shoubhitroy-create)
 
