@@ -222,6 +222,7 @@
    + [ Run static analysis with `gosec`](#-run-static-analysis-with-gosec)
    + [ Perform Taint Analysis with `taint`](#-perform-taint-analysis-with-taint)
    + [ Use Microsoft Go compiler with `microsoft/go`](#-use-microsoft-go-compiler-with-microsoftgo)
+   + [ Benchmark FIPS 203 and 204 post-quantum crypto with `nyxsynth-pqc-x402-bench`](#-benchmark-fips-203-and-204-post-quantum-crypto-with-nyxsynth-pqc-x402-bench)
  - Static Analysis
    + [ Run default static analysis with `go vet`](#-run-default-static-analysis-with-go-vet)
    + [ Run custom static analysis tool with `go vet`](#-run-custom-static-analysis-tool-with-go-vet)
@@ -4083,6 +4084,14 @@ go install github.com/picatz/taint/cmd/sqli@latest
 ### [⏫](#contents) Use Microsoft Go compiler with [microsoft/go](https://github.com/microsoft/go)
 
 This is modified version of Go that can be used to build FIPS 140-2 compliant applications. — [@microsoft](https://github.com/microsoft)
+
+### [⏫](#contents) Benchmark FIPS 203 and 204 post-quantum crypto with [nyxsynth-pqc-x402-bench](https://github.com/NyxSynth/nyxsynth-pqc-x402-bench)
+
+Zero-dependency Go 1.27 standard-library proof and benchmark harness covering NIST FIPS 203 (`crypto/mlkem` ML-KEM-768), NIST FIPS 204 (`crypto/mldsa` ML-DSA-65), key-committing AES-256-GCM, HTTP 402 voucher micro-batching, and a TLA+ two-phase BFT formal safety spec.
+
+```sh
+go test -bench=. -benchmem ./...
+```
 
 
 ## Static Analysis
