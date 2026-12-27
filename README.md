@@ -18,6 +18,7 @@
    + [ Pretty print coverage in terminal with `nikandfor/cover`](#-pretty-print-coverage-in-terminal-with-nikandforcover)
    + [ Run coverage collector server with `goc`](#-run-coverage-collector-server-with-goc)
    + [ Visualize live coverage in VSCode with `goc`](#-visualize-live-coverage-in-vscode-with-goc)
+   + [ Fail CI when statement coverage drops](#-fail-ci-when-statement-coverage-drops)
    + [ Detect drops in coverage with `go-test-coverage`](#-detect-drops-in-coverage-with-go-test-coverage)
    + [ Comment code coverage reports in pull request with `go-coverage-report`](#-comment-code-coverage-reports-in-pull-request-with-go-coverage-report)
    + [ Debug with `Differential Coverage`](#-debug-with-differential-coverage)
@@ -423,6 +424,16 @@ Requirements
 ```
 go install github.com/qiniu/goc@latest
 ```
+
+### [⏫](#contents) Fail CI when statement coverage drops
+
+Run `go test -coverprofile=base.out ./...` on the base revision and `go test -coverprofile=head.out ./...` on the proposed change. Keep both profiles as CI artifacts and compare them in the same directory.
+
+```sh
+awk 'FNR==1 {i++; next} {n=$(NF-1); total[i]+=n; if ($NF>0) hit[i]+=n} END {exit !(total[1] && total[2] && hit[2]/total[2] >= hit[1]/total[1])}' base.out head.out
+```
+
+Each block contributes its statement count once if it ran, even in `count` or `atomic` mode. The command exits nonzero if coverage drops or either profile has no statements.
 
 ### [⏫](#contents) Detect drops in coverage with [go-test-coverage](https://github.com/vladopajic/go-test-coverage)
 
