@@ -126,6 +126,7 @@
    + [ Manually disable or enable `cgo`](#-manually-disable-or-enable-cgo)
    + [ Include metadata in binary during compilation with `ldflags`](#-include-metadata-in-binary-during-compilation-with-ldflags)
    + [ Inspect build info embedded in binary](#-inspect-build-info-embedded-in-binary)
+   + [ Share build cache between machines with `GOCACHEPROG`](#-share-build-cache-between-machines-with-gocacheprog)
    + [ Check if symbol or package is included in binary](#-check-if-symbol-or-package-is-included-in-binary)
    + [ Build for Raspberry Pi, Virtual Machine, embedded or normal PC with `gokrazy`](#-build-for-raspberry-pi-virtual-machine-embedded-or-normal-pc-with-gokrazy)
    + [ Visualise dependencies size in compiled binaries with `go-size-analyzer`](#-visualise-dependencies-size-in-compiled-binaries-with-go-size-analyzer)
@@ -2379,6 +2380,22 @@ func main() {
     fmt.Println(s.Key, s.Value)
   }
 }
+```
+
+
+### [⏫](#contents) Share build cache between machines with `GOCACHEPROG`
+
+Starting go 1.24, `go` can hand its build and test cache to another program, so CI jobs and teammates can reuse each other's results instead of saving and restoring one big cache archive. Set `GOCACHEPROG` to a command that answers `get` and `put` requests over stdin and stdout. The protocol is described in [cacheprog](https://pkg.go.dev/cmd/go/internal/cacheprog) and in this [walkthrough](https://depot.dev/blog/go-remote-cache). The example server below has no authentication, so keep it on a network you trust.
+
+
+```
+# on the machine that holds the cache
+go install github.com/bradfitz/go-tool-cache/cmd/go-cacher-server@latest
+go-cacher-server --listen=:31364
+
+# on every machine that builds
+go install github.com/bradfitz/go-tool-cache/cmd/go-cacher@latest
+GOCACHEPROG="go-cacher --cache-server=http://cache-host:31364 --verbose" go build ./...
 ```
 
 
